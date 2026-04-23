@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --surface2: #18181f;
+    --border: rgba(255,255,255,0.07);
+    --border-hover: rgba(255,255,255,0.15);
+    --accent: #c8ff57;
+    --accent-dim: rgba(200,255,87,0.12);
+    --accent-glow: rgba(200,255,87,0.25);
+    --text: #f0f0e8;
+    --muted: #6b6b7a;
+    --muted2: #9a9aab;
+    --danger: #ff5f57;
+    --success: #c8ff57;
+    --font-head: 'Syne', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    top: -30%;
+    left: -20%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(200,255,87,0.04) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    bottom: -20%;
+    right: -10%;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(120,80,255,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .noise {
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    opacity: 0.4;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wrap {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 420px;
+    padding: 20px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 40px 36px;
+    position: relative;
+    overflow: hidden;
+    animation: slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(200,255,87,0.4), transparent);
+  }
+
+  .logo-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 32px;
+  }
+
+  .logo-icon {
+    width: 36px;
+    height: 36px;
+    background: var(--accent);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .logo-icon svg { width: 18px; height: 18px; }
+
+  .logo-text {
+    font-family: var(--font-head);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.02em;
+  }
+
+  h1 {
+    font-family: var(--font-head);
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--text);
+    margin-bottom: 6px;
+    line-height: 1.2;
+  }
+
+  .subtitle {
+    font-size: 14px;
+    color: var(--muted2);
+    margin-bottom: 28px;
+    font-weight: 300;
+  }
+
+  .field {
+    margin-bottom: 14px;
+    position: relative;
+  }
+
+  label {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted2);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  input[type="email"],
+  input[type="password"],
+  input[type="text"] {
+    width: 100%;
+    padding: 13px 16px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    -webkit-appearance: none;
+  }
+
+  input:focus {
+    border-color: rgba(200,255,87,0.4);
+    box-shadow: 0 0 0 3px rgba(200,255,87,0.08);
+  }
+
+  input::placeholder { color: var(--muted); }
+
+  .pass-field { position: relative; }
+  .pass-field input { padding-right: 46px; }
+
+  .eye-btn {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--muted);
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    transition: color 0.2s;
+  }
+
+  .eye-btn:hover { color: var(--muted2); }
+  .eye-btn svg { width: 18px; height: 18px; }
+
+  .captcha-box {
+    margin-bottom: 20px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: border-color 0.2s;
+  }
+
+  .captcha-box.verified {
+    border-color: rgba(200,255,87,0.4);
+    background: rgba(200,255,87,0.04);
+  }
+
+  .captcha-check {
+    width: 22px;
+    height: 22px;
+    border: 2px solid var(--border-hover);
+    border-radius: 6px;
+    flex-shrink: 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    background: var(--surface);
+  }
+
+  .captcha-check.done {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .captcha-check svg { width: 13px; height: 13px; display: none; }
+  .captcha-check.done svg { display: block; }
+
+  .captcha-content { flex: 1; }
+
+  .captcha-label {
+    font-size: 14px;
+    color: var(--text);
+    font-weight: 400;
+  }
+
+  .captcha-challenge {
+    display: none;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+
+  .captcha-challenge.active { display: block; }
+
+  .challenge-q {
+    font-size: 13px;
+    color: var(--muted2);
+    margin-bottom: 8px;
+  }
+
+  .challenge-q strong {
+    font-family: 'Courier New', monospace;
+    color: var(--accent);
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .challenge-input {
+    width: 80px;
+    padding: 6px 10px;
+    font-size: 15px;
+    font-family: 'Courier New', monospace;
+    text-align: center;
+  }
+
+  .captcha-verify-btn {
+    background: var(--accent-dim);
+    border: 1px solid rgba(200,255,87,0.2);
+    color: var(--accent);
+    border-radius: 8px;
+    padding: 6px 14px;
+    font-size: 13px;
+    font-family: var(--font-body);
+    cursor: pointer;
+    margin-left: 8px;
+    transition: background 0.2s;
+  }
+
+  .captcha-verify-btn:hover {
+    background: rgba(200,255,87,0.2);
+  }
+
+  .captcha-error {
+    font-size: 12px;
+    color: var(--danger);
+    margin-top: 6px;
+    display: none;
+  }
+
+  .captcha-verified-msg {
+    font-size: 13px;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .btn-main {
+    width: 100%;
+    padding: 14px;
+    background: var(--accent);
+    color: #0a0a0f;
+    font-family: var(--font-head);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.15s;
+    margin-top: 4px;
+  }
+
+  .btn-main:hover { opacity: 0.9; }
+  .btn-main:active { transform: scale(0.99); }
+  .btn-main:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  .error-msg {
+    background: rgba(255,95,87,0.08);
+    border: 1px solid rgba(255,95,87,0.2);
+    color: var(--danger);
+    font-size: 13px;
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 14px;
+    display: none;
+  }
+
+  .error-msg.show { display: block; }
+
+  .home-view {
+    display: none;
+    text-align: center;
+    animation: slideUp 0.4s ease both;
+  }
+
+  .avatar {
+    width: 72px;
+    height: 72px;
+    background: var(--accent);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    font-family: var(--font-head);
+    font-size: 26px;
+    font-weight: 700;
+    color: #0a0a0f;
+  }
+
+  .home-view h2 {
+    font-family: var(--font-head);
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+  }
+
+  .session-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--accent-dim);
+    border: 1px solid rgba(200,255,87,0.2);
+    color: var(--accent);
+    font-size: 12px;
+    padding: 4px 12px;
+    border-radius: 100px;
+    margin-bottom: 24px;
+    font-weight: 500;
+  }
+
+  .dot {
+    width: 6px; height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  .timer-ring {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 16px;
+    position: relative;
+  }
+
+  .timer-ring svg {
+    transform: rotate(-90deg);
+    width: 100px;
+    height: 100px;
+  }
+
+  .timer-ring circle {
+    fill: none;
+    stroke-width: 4;
+  }
+
+  .ring-bg { stroke: var(--border-hover); }
+  .ring-fg {
+    stroke: var(--accent);
+    stroke-linecap: round;
+    stroke-dasharray: 276;
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 1s linear;
+  }
+
+  .timer-label {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    font-family: var(--font-head);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .timer-sub {
+    font-size: 13px;
+    color: var(--muted2);
+    margin-bottom: 24px;
+  }
+
+  .btn-logout {
+    width: 100%;
+    padding: 13px;
+    background: transparent;
+    border: 1px solid var(--border-hover);
+    color: var(--muted2);
+    font-family: var(--font-body);
+    font-size: 14px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-logout:hover {
+    border-color: var(--danger);
+    color: var(--danger);
+    background: rgba(255,95,87,0.05);
+  }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 0;
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  .divider::before,
+  .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .footer-link {
+    text-align: center;
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 20px;
+  }
+
+  .footer-link a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 500;
+  }
+</style>
+</head>
+<body>
+
+<div class="noise"></div>
+
+<div class="wrap">
+  <div class="card">
+
+    <div class="logo-wrap">
+      <div class="logo-icon">
+        <svg fill="none" viewBox="0 0 18 18"><path d="M9 2L15.5 6V12L9 16L2.5 12V6L9 2Z" fill="#0a0a0f"/></svg>
+      </div>
+      <span class="logo-text">Acceso seguro</span>
+    </div>
+
+    <!-- LOGIN VIEW -->
+    <div id="loginView">
+      <h1>Bienvenido<br>de vuelta.</h1>
+      <p class="subtitle">Ingresa tus credenciales para continuar</p>
+
+      <div id="errorMsg" class="error-msg"></div>
+
+      <div class="field">
+        <label>Usuario</label>
+        <input type="text" id="email" placeholder="nombre de usuario" autocomplete="username">
+      </div>
+
+      <div class="field">
+        <label>Contraseña</label>
+        <div class="pass-field">
+          <input type="password" id="password" placeholder="••••••••" autocomplete="current-password">
+          <button class="eye-btn" onclick="togglePass()" id="eyeBtn" type="button" aria-label="Mostrar contraseña">
+            <svg id="eyeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- CAPTCHA PERSONALIZADO -->
+      <div class="field">
+        <label>Verificación</label>
+        <div class="captcha-box" id="captchaBox">
+          <div class="captcha-check" id="captchaCheck" onclick="activarCaptcha()">
+            <svg viewBox="0 0 13 13" fill="none" stroke="#0a0a0f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="1,6 5,10 12,2"/>
+            </svg>
+          </div>
+          <div class="captcha-content">
+            <div class="captcha-label" id="captchaLabel">No soy un robot</div>
+            <div class="captcha-challenge" id="captchaChallenge">
+              <div class="challenge-q">Resuelve: <strong id="challengeText"></strong></div>
+              <div style="display:flex; align-items:center; gap:8px; margin-top:8px;">
+                <input type="text" id="challengeInput" class="challenge-input" placeholder="?" maxlength="4" onkeydown="if(event.key==='Enter') verifyCaptcha()">
+                <button class="captcha-verify-btn" onclick="verifyCaptcha()">Verificar</button>
+              </div>
+              <div class="captcha-error" id="captchaError">Respuesta incorrecta, intenta de nuevo</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn-main" id="loginBtn" onclick="login()">Iniciar sesión</button>
+
+      <div class="footer-link" style="margin-top:18px;">
+        ¿No tienes cuenta? <a href="#">Regístrate</a>
+      </div>
+    </div>
+
+    <!-- HOME VIEW -->
+    <div id="homeView" class="home-view">
+      <div class="avatar" id="userAvatar"></div>
+      <h2 id="userName"></h2>
+      <div class="session-tag"><span class="dot"></span> Sesión activa</div>
+
+      <div class="timer-ring">
+        <svg viewBox="0 0 100 100">
+          <circle class="ring-bg" cx="50" cy="50" r="44"/>
+          <circle class="ring-fg" id="timerRing" cx="50" cy="50" r="44"/>
+        </svg>
+        <div class="timer-label" id="timerNum">60</div>
+      </div>
+      <p class="timer-sub">Cierre automático por inactividad</p>
+
+      <button class="btn-logout" onclick="logout()">Cerrar sesión</button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  let captchaOk = false;
+  let challengeAnswer = null;
+  const MAX_TIME = 60;
+  let tiempo = MAX_TIME;
+  let intervalo = null;
+
+  function togglePass() {
+    const input = document.getElementById("password");
+    const icon = document.getElementById("eyeIcon");
+    const showing = input.type === "password";
+    input.type = showing ? "text" : "password";
+    icon.innerHTML = showing
+      ? `<path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19m-6.72-1.07a3 3 0 11-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>`
+      : `<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>`;
+    icon.setAttribute("stroke-width", "2");
+    icon.setAttribute("fill", "none");
+    icon.setAttribute("stroke", "currentColor");
+    icon.setAttribute("stroke-linecap", "round");
+    icon.setAttribute("stroke-linejoin", "round");
+  }
+
+  function activarCaptcha() {
+    if (captchaOk) return;
+    const challenge = document.getElementById("captchaChallenge");
+    challenge.classList.add("active");
+    generarChallenge();
+    document.getElementById("challengeInput").focus();
+  }
+
+  function generarChallenge() {
+    const ops = ['+', '-', '×'];
+    const op = ops[Math.floor(Math.random() * 3)];
+    let a, b, ans;
+    if (op === '+') { a = rand(10,40); b = rand(5,30); ans = a+b; }
+    else if (op === '-') { a = rand(20,60); b = rand(5, a); ans = a-b; }
+    else { a = rand(2,9); b = rand(2,9); ans = a*b; }
+
+    challengeAnswer = ans;
+    document.getElementById("challengeText").textContent = `${a} ${op} ${b} = ?`;
+    document.getElementById("challengeInput").value = "";
+    document.getElementById("captchaError").style.display = "none";
+  }
+
+  function rand(min, max) { return Math.floor(Math.random()*(max-min+1))+min; }
+
+  function verifyCaptcha() {
+    const val = parseInt(document.getElementById("challengeInput").value);
+    if (val === challengeAnswer) {
+      captchaOk = true;
+      const box = document.getElementById("captchaBox");
+      const check = document.getElementById("captchaCheck");
+      const label = document.getElementById("captchaLabel");
+      const challenge = document.getElementById("captchaChallenge");
+
+      check.classList.add("done");
+      box.classList.add("verified");
+      challenge.classList.remove("active");
+      label.innerHTML = `<span class="captcha-verified-msg"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 13 13"><polyline points="1,6 5,10 12,2"/></svg> Verificado correctamente</span>`;
+      label.querySelector('.captcha-verified-msg').style.color = 'var(--accent)';
+    } else {
+      const err = document.getElementById("captchaError");
+      err.style.display = "block";
+      document.getElementById("challengeInput").value = "";
+      setTimeout(generarChallenge, 1200);
+    }
+  }
+
+  function showError(msg) {
+    const el = document.getElementById("errorMsg");
+    el.textContent = msg;
+    el.classList.add("show");
+    setTimeout(() => el.classList.remove("show"), 4000);
+  }
+
+  function login() {
+    const email = document.getElementById("email").value;
+    const pass = document.getElementById("password").value;
+
+    if (!email.trim() || !pass) { showError("Por favor completa todos los campos."); return; }
+    if (/ /.test(pass)) { showError("La contraseña no puede contener espacios."); return; }
+    if (!captchaOk) { showError("Verifica el captcha antes de continuar."); return; }
+
+    const name = email.trim();
+    const initials = name.replace(/\s/g, "").substring(0, 2).toUpperCase();
+
+    document.getElementById("userAvatar").textContent = initials;
+    document.getElementById("userName").textContent = "Hola, " + name;
+
+    document.getElementById("loginView").style.display = "none";
+    document.getElementById("homeView").style.display = "block";
+
+    startTimer();
+  }
+
+  function logout() {
+    clearInterval(intervalo);
+    location.reload();
+  }
+
+  function resetTimer() { tiempo = MAX_TIME; }
+
+  function startTimer() {
+    tiempo = MAX_TIME;
+    intervalo = setInterval(() => {
+      tiempo--;
+      document.getElementById("timerNum").textContent = tiempo;
+      const circumference = 276;
+      const offset = circumference * (1 - tiempo / MAX_TIME);
+      document.getElementById("timerRing").style.strokeDashoffset = offset;
+      if (tiempo <= 10) document.getElementById("timerRing").style.stroke = "var(--danger)";
+      if (tiempo <= 0) { alert("Sesión cerrada por inactividad."); logout(); }
+    }, 1000);
+  }
+
+  document.addEventListener("mousemove", resetTimer);
+  document.addEventListener("keydown", resetTimer);
+  document.addEventListener("click", resetTimer);
+</script>
+
+</body>
+</html>
